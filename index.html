@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pantera UVP – Compañera de estudio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Degradados compartidos por la pantera -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="gEye" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff6a8"/><stop offset=".6" stop-color="#ffd23f"/><stop offset="1" stop-color="#e8a317"/></radialGradient>
+    <linearGradient id="gJersey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b4fd6"/><stop offset="1" stop-color="#5a2a9a"/></linearGradient>
+    <linearGradient id="gCape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3fc4"/><stop offset="1" stop-color="#2d1560"/></linearGradient>
+    <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#e0a21f"/></linearGradient>
+    <radialGradient id="gAura" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe27a" stop-opacity=".55"/><stop offset=".6" stop-color="#b98cff" stop-opacity=".25"/><stop offset="1" stop-color="#b98cff" stop-opacity="0"/></radialGradient>
+  </defs>
+</svg>
+
+<main>
+  <header class="hero">
+    <h1>🐾 Pantera UVP</h1>
+    <p class="sub">Tu compañera de estudio: enfócate, entrega a tiempo y ayúdala a evolucionar.</p>
+  </header>
+
+<div class="layout">
+<aside class="panel-pet">
+  <section class="card" aria-label="Tu pantera">
+    <div class="top-row">
+      <span class="nivel" id="nivel-txt">Nivel 1 · Cachorro</span>
+      <span class="num" id="xp-txt">0 XP</span>
+    </div>
+    <div class="xpbar"><div class="xpfill" id="xp-fill"></div></div>
+    <p class="xptext" id="xp-sub"></p>
+
+    <div class="habitat" id="habitat">
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <svg id="pet" class="pet-svg happy lv1" viewBox="0 0 320 300" role="img" aria-label="Tu pantera animada">
+        <!-- Aura y rayos (niveles 4 y 5) -->
+        <g class="aura"><circle cx="160" cy="175" r="140" fill="url(#gAura)"/></g>
+        <g class="rays" fill="#ffe27a" opacity=".22" id="rays"></g>
+
+        <ellipse cx="160" cy="283" rx="88" ry="9" fill="#2a1a4d" opacity=".25"/>
+
+        <g class="bob"><g class="pet-scale">
+
+          <!-- Capa (nivel 3+) -->
+          <g class="need3"><g class="cape">
+            <path class="cape-path" d="M 110 196 C 62 226 52 268 74 290 C 120 282 200 282 246 290 C 268 268 258 226 210 196 Z" fill="url(#gCape)" stroke="#120d1f" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M 100 240 C 96 262 98 276 104 284 M 220 240 C 224 262 222 276 216 284 M 160 248 L 160 284" fill="none" stroke="#1d0d40" stroke-width="3" opacity=".5" stroke-linecap="round"/>
+          </g></g>
+
+          <!-- Cola -->
+          <g class="tail">
+            <path d="M 206 268 C 262 272 292 234 278 192 C 274 176 286 170 294 184 C 318 226 290 292 206 288 Z" fill="#2b2540" stroke="#120d1f" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M 276 196 C 284 214 280 236 262 252" fill="none" stroke="#4a3f6b" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+          </g>
+
+          <!-- Patas traseras y cuerpo -->
+          <ellipse cx="112" cy="256" rx="34" ry="26" fill="#2b2540" stroke="#120d1f" stroke-width="4"/>
+          <ellipse cx="208" cy="256" rx="34" ry="26" fill="#2b2540" stroke="#120d1f" stroke-width="4"/>
+          <path d="M 112 274 C 98 222 116 170 160 168 C 204 170 222 222 208 274 Z" fill="#2b2540" stroke="#120d1f" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M 120 192 C 112 216 112 240 118 262" fill="none" stroke="#4a3f6b" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+          <ellipse cx="160" cy="238" rx="30" ry="32" fill="#3d3460"/>
+
+          <!-- Camiseta (nivel 2+) -->
+          <g class="need2">
+            <path d="M 114 206 C 124 198 142 200 160 212 C 178 200 196 198 206 206 L 216 266 C 190 280 130 280 104 266 Z" fill="url(#gJersey)" stroke="#120d1f" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M 106 262 C 130 274 190 274 214 262" fill="none" stroke="#f3c23f" stroke-width="5" stroke-linecap="round"/>
+            <path d="M 140 205 L 160 228 L 180 205" fill="none" stroke="#f3c23f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+            <text x="160" y="258" text-anchor="middle" font-family="Fredoka,system-ui,sans-serif" font-weight="700" font-size="26" fill="#f3c23f" stroke="#3a1c70" stroke-width="1.5" paint-order="stroke">7</text>
+          </g>
+
+          <!-- Patas delanteras -->
+          <path d="M 128 205 C 122 235 122 258 126 272 L 152 272 C 154 250 152 225 150 205 Z" fill="#2b2540"/>
+          <path d="M 192 205 C 198 235 198 258 194 272 L 168 272 C 166 250 168 225 170 205 Z" fill="#2b2540"/>
+          <path d="M 128 205 C 122 235 122 258 126 272 M 150 205 C 152 225 154 250 152 272 M 192 205 C 198 235 198 258 194 272 M 170 205 C 168 225 166 250 168 272" fill="none" stroke="#120d1f" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="139" cy="273" rx="19" ry="10" fill="#2b2540" stroke="#120d1f" stroke-width="4"/>
+          <ellipse cx="181" cy="273" rx="19" ry="10" fill="#2b2540" stroke="#120d1f" stroke-width="4"/>
+          <path d="M 132 271 L 132 279 M 139 272 L 139 281 M 146 271 L 146 279 M 174 271 L 174 279 M 181 272 L 181 281 M 188 271 L 188 279" stroke="#120d1f" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- Mangas (nivel 2+) -->
+          <g class="need2">
+            <path d="M 122 206 C 118 218 120 228 124 234 L 154 234 C 156 226 156 214 152 206 Z" fill="#6a2fb0" stroke="#120d1f" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M 198 206 C 202 218 200 228 196 234 L 166 234 C 164 226 164 214 168 206 Z" fill="#6a2fb0" stroke="#120d1f" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M 122 228 L 156 228 M 198 228 L 164 228" stroke="#f3c23f" stroke-width="3.5"/>
+          </g>
+
+          <!-- Brazaletes (nivel 3+) -->
+          <g class="need3">
+            <rect x="121" y="250" width="33" height="10" rx="5" fill="url(#gGold)" stroke="#120d1f" stroke-width="3"/>
+            <rect x="166" y="250" width="33" height="10" rx="5" fill="url(#gGold)" stroke="#120d1f" stroke-width="3"/>
+          </g>
+
+          <!-- Hombreras (nivel 4+) -->
+          <g class="need4">
+            <path d="M 98 216 C 94 194 122 188 138 204 C 130 216 116 224 98 216 Z" fill="url(#gGold)" stroke="#120d1f" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M 222 216 C 226 194 198 188 182 204 C 190 216 204 224 222 216 Z" fill="url(#gGold)" stroke="#120d1f" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M 104 200 L 98 184 L 114 194 Z M 216 200 L 222 184 L 206 194 Z" fill="#e0a21f" stroke="#120d1f" stroke-width="3" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Libro (modo estudio) -->
+          <g class="studyonly">
+            <path d="M 110 238 L 160 248 L 210 238 L 210 268 L 160 278 L 110 268 Z" fill="#fffdf6" stroke="#120d1f" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M 160 248 L 160 278" stroke="#120d1f" stroke-width="3"/>
+            <path d="M 121 248 L 150 254 M 121 256 L 150 262 M 170 254 L 199 248 M 170 262 L 199 256" stroke="#8b7fc0" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M 110 268 L 160 278 L 210 268" fill="none" stroke="#6a2fb0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- ============ CABEZA ============ -->
+          <g class="head-grp">
+            <!-- orejas -->
+            <path d="M 92 106 C 78 70 86 42 106 36 C 126 44 142 62 144 78 Z" fill="#2b2540" stroke="#120d1f" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M 228 106 C 242 70 234 42 214 36 C 194 44 178 62 176 78 Z" fill="#2b2540" stroke="#120d1f" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M 101 92 C 94 68 98 54 107 49 C 118 55 127 65 129 76 Z" fill="#9a6bd0"/>
+            <path d="M 219 92 C 226 68 222 54 213 49 C 202 55 193 65 191 76 Z" fill="#9a6bd0"/>
+
+            <!-- cabeza -->
+            <path d="M 160 62 C 108 62 82 100 84 138 C 70 142 64 152 70 160 C 66 170 76 182 90 180 C 108 198 135 204 160 204 C 185 204 212 198 230 180 C 244 182 254 170 250 160 C 256 152 250 142 236 138 C 238 100 212 62 160 62 Z" fill="#2b2540" stroke="#120d1f" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M 118 84 C 132 72 148 67 160 67 M 92 148 C 90 160 94 170 100 176" fill="none" stroke="#4a3f6b" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+            <path d="M 160 72 L 160 90 M 146 76 Q 148 88 150 94 M 174 76 Q 172 88 170 94" fill="none" stroke="#4a3f6b" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+
+            <!-- mechón de cachorro -->
+            <path class="cubonly" d="M 154 66 C 146 44 164 34 174 42 C 166 46 172 56 166 68 Z" fill="#2b2540" stroke="#120d1f" stroke-width="3.5" stroke-linejoin="round"/>
+
+            <!-- hocico -->
+            <path d="M 160 146 C 130 144 114 162 120 182 C 130 202 190 202 200 182 C 206 162 190 144 160 146 Z" fill="#6e6094"/>
+            <path d="M 147 150 Q 160 143 173 150 Q 171 164 160 169 Q 149 164 147 150 Z" fill="#d985a8" stroke="#120d1f" stroke-width="3" stroke-linejoin="round"/>
+            <ellipse cx="155" cy="151" rx="4" ry="2" fill="#fff" opacity=".6"/>
+
+            <!-- estados de ánimo: cejas + boca -->
+            <g class="m-happy">
+              <path d="M 108 110 Q 126 98 145 107 M 175 107 Q 194 98 212 110" fill="none" stroke="#7d6fa8" stroke-width="5" stroke-linecap="round"/>
+              <path d="M 160 169 L 160 180" stroke="#120d1f" stroke-width="3" stroke-linecap="round"/>
+              <path d="M 140 179 Q 160 216 180 179 Q 160 187 140 179 Z" fill="#4a1236" stroke="#120d1f" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M 150 197 Q 160 189 170 197 Q 160 208 150 197 Z" fill="#ff7aa0"/>
+            </g>
+            <g class="m-neutral">
+              <path d="M 108 111 Q 126 105 145 110 M 175 110 Q 194 105 212 111" fill="none" stroke="#7d6fa8" stroke-width="5" stroke-linecap="round"/>
+              <path d="M 160 169 L 160 180 M 144 186 Q 152 192 160 181 Q 168 192 176 186" fill="none" stroke="#120d1f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g class="m-sad">
+              <path d="M 108 114 L 146 100 M 174 100 L 212 114" fill="none" stroke="#7d6fa8" stroke-width="5" stroke-linecap="round"/>
+              <path d="M 160 169 L 160 180 M 144 194 Q 160 176 176 194" fill="none" stroke="#120d1f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g class="m-sleep">
+              <path d="M 108 112 Q 126 108 145 112 M 175 112 Q 194 108 212 112" fill="none" stroke="#7d6fa8" stroke-width="5" stroke-linecap="round"/>
+              <path d="M 160 169 L 160 180" stroke="#120d1f" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="160" cy="188" rx="6" ry="5" fill="#4a1236" stroke="#120d1f" stroke-width="3"/>
+            </g>
+
+            <!-- colmillos (nivel 3+) -->
+            <g class="fangs">
+              <path d="M 141 181 L 145 196 L 151 184 Z" fill="#fff" stroke="#120d1f" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M 179 181 L 175 196 L 169 184 Z" fill="#fff" stroke="#120d1f" stroke-width="2.5" stroke-linejoin="round"/>
+            </g>
+
+            <!-- ojos -->
+            <g class="eyes-open">
+              <ellipse cx="126" cy="134" rx="19" ry="21" fill="url(#gEye)" stroke="#120d1f" stroke-width="3.5"/>
+              <ellipse cx="128" cy="135" rx="6.5" ry="15" fill="#120d1f"/>
+              <circle cx="120" cy="125" r="6" fill="#fff"/><circle cx="133" cy="144" r="2.8" fill="#fff"/>
+              <ellipse cx="194" cy="134" rx="19" ry="21" fill="url(#gEye)" stroke="#120d1f" stroke-width="3.5"/>
+              <ellipse cx="192" cy="135" rx="6.5" ry="15" fill="#120d1f"/>
+              <circle cx="186" cy="125" r="6" fill="#fff"/><circle cx="199" cy="144" r="2.8" fill="#fff"/>
+            </g>
+            <g class="eyes-closed" fill="none" stroke="#f3c23f" stroke-width="5" stroke-linecap="round">
+              <path d="M 108 136 Q 126 150 144 136"/><path d="M 176 136 Q 194 150 212 136"/>
+            </g>
+
+            <!-- mejillas, lágrima, cicatriz -->
+            <g class="blush" fill="#ff7aa0" opacity=".5"><ellipse cx="100" cy="164" rx="11" ry="7"/><ellipse cx="220" cy="164" rx="11" ry="7"/></g>
+            <path class="tear" d="M 108 158 Q 102 168 108 174 Q 114 168 108 158 Z" fill="#7cc4ff" stroke="#120d1f" stroke-width="2"/>
+            <g class="need3" fill="none" stroke="#ff6f61" stroke-width="3.5" stroke-linecap="round">
+              <path d="M 204 150 L 224 178"/><path d="M 196 156 L 214 184"/><path d="M 212 146 L 230 170"/>
+            </g>
+
+            <!-- bigotes -->
+            <path d="M 122 172 Q 100 164 74 161 M 122 179 Q 100 179 72 186 M 198 172 Q 220 164 246 161 M 198 179 Q 220 179 248 186" fill="none" stroke="#dcd5f5" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- pañuelo (nivel 3+) -->
+            <g class="need3">
+              <path d="M 232 96 L 266 84 L 258 104 L 274 118 L 236 112 Z" fill="#d9453b" stroke="#120d1f" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M 90 96 C 124 78 196 78 230 96 L 229 109 C 196 93 124 93 91 109 Z" fill="#e0453c" stroke="#120d1f" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M 120 86 L 128 98 M 140 83 L 148 95 M 160 82 L 168 94" stroke="#ffb3a8" stroke-width="3" stroke-linecap="round"/>
+            </g>
+
+            <!-- lentes (modo estudio) -->
+            <g class="studyonly" fill="none" stroke="#f3c23f" stroke-width="4.5" stroke-linecap="round">
+              <circle cx="126" cy="134" r="26" fill="#fff" fill-opacity=".14"/><circle cx="194" cy="134" r="26" fill="#fff" fill-opacity=".14"/>
+              <path d="M 152 131 Q 160 124 168 131 M 100 130 L 86 124 M 220 130 L 234 124"/>
+            </g>
+
+            <!-- corona (nivel 5) -->
+            <g class="need5">
+              <path d="M 124 70 L 128 40 L 145 56 L 160 30 L 175 56 L 192 40 L 196 70 Z" fill="url(#gGold)" stroke="#120d1f" stroke-width="3.5" stroke-linejoin="round"/>
+              <rect x="124" y="64" width="72" height="10" rx="3" fill="url(#gGold)" stroke="#120d1f" stroke-width="3"/>
+              <circle cx="128" cy="40" r="4.5" fill="#ff5d73" stroke="#120d1f" stroke-width="2"/>
+              <circle cx="160" cy="31" r="5" fill="#7de3ff" stroke="#120d1f" stroke-width="2"/>
+              <circle cx="192" cy="40" r="4.5" fill="#ff5d73" stroke="#120d1f" stroke-width="2"/>
+              <circle cx="160" cy="69" r="3.5" fill="#7de3ff" stroke="#120d1f" stroke-width="1.8"/>
+            </g>
+          </g>
+
+          <!-- Zzz (dormida) -->
+          <g class="zzz" font-family="Fredoka,system-ui,sans-serif" font-weight="700" fill="#6a2fb0" stroke="#fff" stroke-width="3" paint-order="stroke">
+            <text x="228" y="92" font-size="22">z</text><text x="244" y="68" font-size="28">z</text><text x="262" y="40" font-size="34">Z</text>
+          </g>
+        </g></g>
+
+        <!-- Destellos (nivel 5) -->
+        <g class="need5" fill="#ffe27a" stroke="#c98d12" stroke-width="1.2">
+          <g transform="translate(40,70)"><path class="spark" d="M 0 -10 L 3 -3 L 10 0 L 3 3 L 0 10 L -3 3 L -10 0 L -3 -3 Z"/></g>
+          <g transform="translate(286,110)"><path class="spark" style="animation-delay:.7s" d="M 0 -10 L 3 -3 L 10 0 L 3 3 L 0 10 L -3 3 L -10 0 L -3 -3 Z"/></g>
+          <g transform="translate(62,200)"><path class="spark" style="animation-delay:1.3s" d="M 0 -8 L 2.4 -2.4 L 8 0 L 2.4 2.4 L 0 8 L -2.4 2.4 L -8 0 L -2.4 -2.4 Z"/></g>
+          <g transform="translate(276,30)"><path class="spark" style="animation-delay:1.8s" d="M 0 -8 L 2.4 -2.4 L 8 0 L 2.4 2.4 L 0 8 L -2.4 2.4 L -8 0 L -2.4 -2.4 Z"/></g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="name-row"><input id="nombre" value="Garra" maxlength="14" aria-label="Nombre de tu pantera"></div>
+    <p class="msg" id="msg" aria-live="polite"></p>
+
+    <div class="stat"><span>Ánimo</span><div class="bar"><div class="fill" id="f-animo" style="background:var(--sky)"></div></div><span class="num" id="n-animo"></span></div>
+
+  </section>
+</aside>
+
+<div class="panel-main">
+  <div class="tabs" role="tablist" aria-label="Secciones">
+    <button class="tab" role="tab" id="t-estudio" data-tab="estudio" aria-selected="true" aria-controls="p-estudio"><span class="ic" aria-hidden="true">⏱️</span>Estudiar</button>
+    <button class="tab" role="tab" id="t-materias" data-tab="materias" aria-selected="false" aria-controls="p-materias"><span class="ic" aria-hidden="true">📚</span>Materias</button>
+    <button class="tab" role="tab" id="t-agenda" data-tab="agenda" aria-selected="false" aria-controls="p-agenda"><span class="ic" aria-hidden="true">🗓️</span>Agenda</button>
+    <button class="tab" role="tab" id="t-juegos" data-tab="juegos" aria-selected="false" aria-controls="p-juegos"><span class="ic" aria-hidden="true">🎮</span>Juegos</button>
+    <button class="tab" role="tab" id="t-coleccion" data-tab="coleccion" aria-selected="false" aria-controls="p-coleccion"><span class="ic" aria-hidden="true">🏆</span>Colección</button>
+  </div>
+
+  <!-- ===== ESTUDIAR ===== -->
+  <section id="p-estudio" role="tabpanel" aria-labelledby="t-estudio">
+    <div class="card">
+      <h2>Sesión de enfoque</h2>
+      <p class="hint">Elige una materia y estudia sin distraerte. Tu pantera se pone sus lentes y estudia contigo. Al terminar la sesión gana XP; si la cancelas, no suma.</p>
+      <label for="materia">Materia</label>
+      <select id="materia"></select>
+      <div class="durs" role="radiogroup" aria-label="Duración de la sesión">
+        <button class="dur" role="radio" data-min="15" aria-checked="false">15 min</button>
+        <button class="dur" role="radio" data-min="25" aria-checked="true">25 min</button>
+        <button class="dur" role="radio" data-min="45" aria-checked="false">45 min</button>
+      </div>
+      <div class="reloj" id="reloj">25:00</div>
+      <div class="xpbar progress"><div id="reloj-bar"></div></div>
+      <button class="b-main" id="btn-enfoque">Empezar a estudiar</button>
+    </div>
+
+    <div class="card">
+      <h2>Tu estudio</h2>
+      <div class="stats3">
+        <div class="s3"><b id="s-hoy">0 min</b><span>Hoy</span></div>
+        <div class="s3"><b id="s-sem">0 min</b><span>Últimos 7 días</span></div>
+        <div class="s3"><b id="s-racha">0</b><span>Días de racha</span></div>
+      </div>
+      <div id="mat-lista"></div>
+    </div>
+  </section>
+
+  <!-- ===== MATERIAS ===== -->
+  <section id="p-materias" role="tabpanel" aria-labelledby="t-materias" hidden>
+    <div class="card">
+      <h2>Mis materias</h2>
+      <p class="hint">Sube aquí los archivos de tus tareas, cada uno en su materia. Cada entrega da +20 XP (+10 más si la vinculas a una entrega de tu agenda y llegas a tiempo). Solo cuentan 3 entregas con XP por materia al día y el mismo archivo no cuenta dos veces. Solo se guarda el nombre del archivo en tu navegador; no se sube a ningún servidor.</p>
+      <div class="materias" id="materias-grid"></div>
+    </div>
+    <div class="card">
+      <h2>Últimas entregas</h2>
+      <ul class="entregas-lista" id="lista-entregas"></ul>
+      <p class="vacio" id="vacio-entregas">Aún no has entregado archivos.</p>
+    </div>
+  </section>
+
+  <!-- ===== AGENDA ===== -->
+  <section id="p-agenda" role="tabpanel" aria-labelledby="t-agenda" hidden>
+    <div class="card">
+      <h2>Entregas y exámenes</h2>
+      <p class="hint">Anota lo que viene con su fecha y horario de entrega (si no pones hora, vence a las 23:59). Tu pantera te recuerda lo más urgente, y entregar o marcar una tarea como hecha le da XP.</p>
+      <form id="form-tarea" novalidate>
+        <label for="t-titulo">¿Qué tienes que entregar?</label>
+        <input type="text" id="t-titulo" maxlength="60" placeholder="Ej. Examen parcial, ensayo, proyecto" autocomplete="off">
+        <label for="t-materia">Materia</label>
+        <select id="t-materia"></select>
+        <div class="form-row">
+          <div><label for="t-fecha">Fecha de entrega</label><input type="date" id="t-fecha"></div>
+          <div><label for="t-hora">Horario de entrega</label><input type="time" id="t-hora"></div>
+        </div>
+        <p class="err" id="t-err" role="alert"></p>
+        <button class="b-main" type="submit">Agregar a la agenda</button>
+      </form>
+      <ul class="tareas" id="lista-tareas"></ul>
+      <p class="vacio" id="vacio-agenda">Aún no tienes pendientes. Agrega tu próximo examen o entrega.</p>
+    </div>
+  </section>
+
+  <!-- ===== JUEGOS ===== -->
+  <section id="p-juegos" role="tabpanel" aria-labelledby="t-juegos" hidden>
+    <div class="card">
+      <h2>Minijuegos educativos</h2>
+      <p class="hint">Cada acierto da +3 XP (máximo 30 XP al día por juegos). Las matemáticas se hacen más difíciles conforme tu pantera sube de nivel.</p>
+      <div class="juegos">
+        <button class="jbtn" id="j-mate"><b>🧮 Matemáticas</b><span>Operaciones que crecen con tu nivel</span></button>
+        <button class="jbtn" id="j-trivia"><b>🧠 Trivia</b><span>Cultura general y ciencias</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COLECCIÓN ===== -->
+  <section id="p-coleccion" role="tabpanel" aria-labelledby="t-coleccion" hidden>
+    <div class="card">
+      <h2>Colección de evoluciones</h2>
+      <p class="hint">Cinco formas por descubrir. Estudia, cumple tus entregas y juega para desbloquearlas.</p>
+      <div class="galeria" id="galeria"></div>
+      <button class="b-ghost" id="btn-reset">Reiniciar progreso</button>
+    </div>
+  </section>
+
+  </div>
+</div>
+
+  <footer>Hecho por: Antonio Ceron · Materia: Fundamentos de Programación · Panteras UVP</footer>
+</main>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="juego-titulo">
+  <div class="modal">
+    <button class="close" id="btn-cerrar">Cerrar</button>
+    <h3 id="juego-titulo">Juego</h3>
+    <p class="sub" id="juego-sub" style="margin:0"></p>
+    <div id="juego-cuerpo"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
